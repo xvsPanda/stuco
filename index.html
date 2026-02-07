@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NN Student Council - Meet Our Members</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: #ffffff;
+            padding: 35px 0;
+            border-right: 1px solid #e5e7eb;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            margin-bottom: 35px;
+            padding: 0 25px 25px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .sidebar-logo img {
+            width: 90px;
+            height: 90px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .sidebar-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .sidebar-section {
+            padding: 0 25px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar h3 {
+            color: #ff6b35;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+        }
+
+        .sidebar-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-link {
+            color: #4b5563;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            color: #ff6b35;
+            background: #fff5f0;
+            transform: translateX(3px);
+        }
+
+        .sidebar-link::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: transparent;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover::before {
+            background: #ff6b35;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .top-banner {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            padding: 50px 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .top-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .top-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .banner-text p {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+
+        .banner-logo {
+            width: 130px;
+            height: 130px;
+        }
+
+        .banner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 60px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b35, #f7931e);
+            border-radius: 3px;
+        }
+
+        .section-description {
+            color: #6b7280;
+            font-size: 1.15rem;
+            margin-top: 20px;
+            font-weight: 400;
+        }
+
+        /* Search Bar */
+        .search-container {
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.2s forwards;
+            position: relative;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 550px;
+            padding: 18px 24px 18px 52px;
+            font-size: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        .search-box:focus {
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        /* Card Styles */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 90px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 0.4s forwards;
+        }
+
+        .card-container {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            background: white;
+            border: 1px solid #e5e7eb;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-container:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border-color: #ff6b35;
+        }
+
+        .leadership-grid .card-container:nth-child(1) { animation-delay: 0.5s; }
+        .leadership-grid .card-container:nth-child(2) { animation-delay: 0.6s; }
+        .leadership-grid .card-container:nth-child(3) { animation-delay: 0.7s; }
+
+        /* Class Section Styles */
+        .class-section {
+            margin-bottom: 60px;
+        }
+
+        .class-title {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 5px solid #ff6b35;
+            letter-spacing: -0.02em;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .class-grid .card-container {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .class-grid .card-container:nth-child(1) { animation-delay: 0.5s; }
+        .class-grid .card-container:nth-child(2) { animation-delay: 0.6s; }
+        .class-grid .card-container:nth-child(3) { animation-delay: 0.7s; }
+        .class-grid .card-container:nth-child(4) { animation-delay: 0.8s; }
+        .class-grid .card-container:nth-child(5) { animation-delay: 0.9s; }
+
+        .member-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .card-container:hover .card-indicator {
+            background: #ff6b35;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .card-front {
+            position: relative;
+            z-index: 2;
+            background: white;
+            border-radius: 24px;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-container.active .card-front {
+            transform: translateX(-100%);
+        }
+
+        .card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            border-radius: 24px;
+            padding: 40px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+        }
+
+        .member-photo {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d1d5db;
+            font-size: 5rem;
+            font-weight: 800;
+            overflow: hidden;
+            background: white;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-container:hover .photo-placeholder img {
+            transform: scale(1.08);
+        }
+
+        .member-info {
+            padding: 30px;
+            text-align: center;
+            background: white;
+        }
+
+        .member-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .member-role {
+            color: #ff6b35;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Card Back Content */
+        .back-content {
+            text-align: left;
+        }
+
+        .back-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .back-role {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .back-expertise {
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-expertise-title {
+            font-weight: 700;
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+        }
+
+        .back-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .back-tag {
+            background: white;
+            color: #ff6b35;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .back-bio {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .back-links {
+            display: flex;
+            gap: 14px;
+        }
+
+        .back-social-link {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+            color: #ff6b35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-social-link:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 90px;
+            padding: 50px 0;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        footer .copyright {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        footer .school-info {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 99;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .mobile-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            z-index: 101;
+            background: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-menu-toggle svg {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 260px;
+            }
+
+            .main-content {
+                margin-left: 260px;
+            }
+
+            .top-banner {
+                padding: 40px 40px;
+            }
+
+            .container {
+                padding: 50px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 300px;
+                height: 100vh;
+                z-index: 100;
+                transform: translateX(-100%);
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: none;
+            }
+
+            .sidebar.mobile-open {
+                display: block;
+                transform: translateX(0);
+                box-shadow: 8px 0 24px rgba(0,0,0,0.3);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .top-banner {
+                padding: 40px 24px;
+            }
+
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .banner-text h1 {
+                font-size: 2.25rem;
+            }
+
+            .banner-text p {
+                font-size: 1.15rem;
+            }
+
+            .banner-logo {
+                width: 100px;
+                height: 100px;
+                order: -1;
+            }
+
+            .container {
+                padding: 40px 24px;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .section-description {
+                font-size: 1.05rem;
+            }
+
+            .class-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .class-title {
+                font-size: 1.5rem;
+                margin-bottom: 25px;
+            }
+
+            .search-box {
+                font-size: 1rem;
+                padding: 16px 20px 16px 48px;
+            }
+
+            .search-icon {
+                left: 18px;
+            }
+
+            .member-photo {
+                height: 300px;
+            }
+
+            .member-name {
+                font-size: 1.4rem;
+            }
+
+            .member-role {
+                font-size: 1rem;
+            }
+
+            .card-back {
+                padding: 30px;
+            }
+
+            .back-name {
+                font-size: 1.7rem;
+            }
+
+            .back-role {
+                font-size: 1.05rem;
+            }
+
+            .back-bio {
+                font-size: 0.95rem;
+            }
+
+            .card-indicator {
+                width: 36px;
+                height: 36px;
+                top: 16px;
+                right: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .banner-text p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .member-photo {
+                height: 280px;
+            }
+
+            .member-name {
+                font-size: 1.3rem;
+            }
+
+            .back-expertise {
+                padding: 16px;
+            }
+
+            .back-tag {
+                font-size: 0.85rem;
+                padding: 6px 12px;
+            }
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-track {
+            background: #f9fafb;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #ff6b35;
+            border-radius: 3px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #e55a2b;
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="logo.png" alt="NN Student Council Logo">
+            <div class="sidebar-title">NN Student Council</div>
+            <div class="sidebar-subtitle">Nomt Naran School</div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Leadership</h3>
+            <div class="sidebar-links">
+                <a href="#leadership" class="sidebar-link">Leadership Team</a>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Class Representatives</h3>
+            <div class="sidebar-links">
+                <a href="#class-12b" class="sidebar-link">12B</a>
+                <a href="#class-12a" class="sidebar-link">12A</a>
+                <a href="#class-11b" class="sidebar-link">11B</a>
+                <a href="#class-11a" class="sidebar-link">11A</a>
+                <a href="#class-10b" class="sidebar-link">10B</a>
+                <a href="#class-10a" class="sidebar-link">10A</a>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <h3>Quick Links</h3>
+            <div class="sidebar-links">
+                <a href="https://www.naran.edu.mn/" target="_blank" rel="noopener noreferrer" class="sidebar-link">School Website →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-banner">
+            <div class="banner-content">
+                <div class="banner-text">
+                    <h1>NN Student Council</h1>
+                    <p>For students, by students</p>
+                </div>
+                <div class="banner-logo">
+                    <img src="logo.png" alt="NN Student Council Logo">
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="leadership">Leadership Team</h2>
+                <p class="section-description">Meet the dedicated leaders guiding our student council</p>
+            </div>
+
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" 
+                       class="search-box" 
+                       id="searchBox" 
+                       placeholder="Search members by name or role..."
+                       onkeyup="searchMembers()">
+            </div>
+
+            <div class="leadership-grid">
+                <!-- President -->
+                <div class="card-container" id="card-munkenerl" onclick="toggleCard('munkenerl')" data-name="Munkhenerel" data-role="President">
+                    <div class="card-front">
+                        <div class="member-card">
+                            <div class="card-indicator">👁️</div>
+                            <div class="member-photo">
+                                <div class="photo-placeholder">
+                                    <img src="Masha.png" alt="Munkhenerel">
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <div class="member-name">Munkhenerel</div>
+                                <div class="member-role">President</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-content">
+                            <div class="back-name">Munkhenerel</div>
+                            <div class="back-role">President</div>
+                            <div class="back-expertise">
+                                <div class="back-expertise-title">Responsibilities:</div>
+                                <div class="back-tags">
+                                    <span class="back-tag">Leadership</span>
+                                    <span class="back-tag">Strategic Planning</span>
+                                    <span class="back-tag">Student Advocacy</span>
+                                </div>
+                            </div>
+                            <div class="back-bio">
+                                Leading the NN Student Council with dedication and vision. Committed to representing student voices and improving campus life at Nomt Naran School.
+                            </div>
+                            <div class="back-links">
+                                <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vice President -->
+                <div class="card-container" id="card-misheel" onclick="toggleCard('misheel')" data-name="Misheel" data-role="Vice President">
+                    <div class="card-front">
+                        <div class="member-card">
+                            <div class="card-indicator">👁️</div>
+                            <div class="member-photo">
+                                <div class="photo-placeholder">
+                                    <img src="misheel.png" alt="">
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <div class="member-name">Misheel</div>
+                                <div class="member-role">Vice President</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-content">
+                            <div class="back-name">Misheel</div>
+                            <div class="back-role">Vice President</div>
+                            <div class="back-expertise">
+                                <div class="back-expertise-title">Responsibilities:</div>
+                                <div class="back-tags">
+                                    <span class="back-tag">Operations</span>
+                                    <span class="back-tag">Event Coordination</span>
+                                    <span class="back-tag">Team Support</span>
+                                </div>
+                            </div>
+                            <div class="back-bio">
+                                Supporting the president and managing day-to-day operations. Focused on organizing events and ensuring smooth communication between council members and students.
+                            </div>
+                            <div class="back-links">
+                                <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secretary -->
+                <div class="card-container" id="card-bilguun" onclick="toggleCard('bilguun')" data-name="Bilguun" data-role="Secretary">
+                    <div class="card-front">
+                        <div class="member-card">
+                            <div class="card-indicator">👁️</div>
+                            <div class="member-photo">
+                                <div class="photo-placeholder">
+                                    <img src="bilguun.png" alt="">
+                                </div>
+                            </div>
+                            <div class="member-info">
+                                <div class="member-name">Bilguun</div>
+                                <div class="member-role">Secretary</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-back">
+                        <div class="back-content">
+                            <div class="back-name">Bilguun</div>
+                            <div class="back-role">Secretary</div>
+                            <div class="back-expertise">
+                                <div class="back-expertise-title">Responsibilities:</div>
+                                <div class="back-tags">
+                                    <span class="back-tag">Documentation</span>
+                                    <span class="back-tag">Communications</span>
+                                    <span class="back-tag">Record Keeping</span>
+                                </div>
+                            </div>
+                            <div class="back-bio">
+                                Managing all official documentation and communications. Ensuring transparency and keeping students informed about council activities.
+                            </div>
+                            <div class="back-links">
+                                <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header" style="margin-top: 70px;">
+                <h2 class="section-title">Class Representatives</h2>
+                <p class="section-description">Student leaders representing each class</p>
+            </div>
+
+            <div class="class-section" id="class-12b">
+                <h3 class="class-title">Grade 12B</h3>
+                <div class="class-grid">
+                    <div class="card-container" id="card-munkenerl-12b" onclick="toggleCard('munkenerl-12b')" data-name="Munkhenerel" data-role="President">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">
+                                        <img src="masha.png" alt="Munkhenerel">
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Munkhenerel</div>
+                                    <div class="member-role">President</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Munkhenerel</div>
+                                <div class="back-role">President - 12B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Leadership</span>
+                                        <span class="back-tag">Strategic Planning</span>
+                                        <span class="back-tag">Student Advocacy</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Leading the NN Student Council with dedication and vision. Committed to representing student voices and improving campus life at Nomt Naran School.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-bilguun-12b" onclick="toggleCard('bilguun-12b')" data-name="Bilguun" data-role="Secretary">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">
+                                        <img src="bilguun.png" alt="Bilguun">
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Bilguun</div>
+                                    <div class="member-role">Secretary</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Bilguun</div>
+                                <div class="back-role">Secretary - 12B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Documentation</span>
+                                        <span class="back-tag">Communications</span>
+                                        <span class="back-tag">Record Keeping</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Managing all official documentation and communications. Ensuring transparency and keeping students informed about council activities.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-yumchima" onclick="toggleCard('yumchima')" data-name="Yumchima" data-role="Group Leader">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">
+                                        <img src="yumchima.png" alt="yumchima">
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Yumchima</div>
+                                    <div class="member-role">Group Leader</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Yumchima</div>
+                                <div class="back-role">Group Leader - 12B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Coordination</span>
+                                        <span class="back-tag">Group Activities</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Leading group activities and coordinating team efforts. Dedicated to fostering collaboration and unity within Grade 12B.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-anar" onclick="toggleCard('anar')" data-name="Anar" data-role="Advisor Leader">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">A</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Anar</div>
+                                    <div class="member-role">Advisor Leader</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Anar</div>
+                                <div class="back-role">Advisor Leader - 12B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Guidance</span>
+                                        <span class="back-tag">Mentorship</span>
+                                        <span class="back-tag">Advisory</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Providing guidance and mentorship to class members. Supporting student initiatives and offering strategic advice for class activities.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="class-section" id="class-12a">
+                <h3 class="class-title">Grade 12A</h3>
+                <div class="class-grid">
+                    <div class="card-container" id="card-goomaral" onclick="toggleCard('goomaral')" data-name="Goomaral" data-role="Representative">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">G</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Goomaral</div>
+                                    <div class="member-role">Representative</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Goomaral</div>
+                                <div class="back-role">Representative - 12A</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Class Leadership</span>
+                                        <span class="back-tag">Student Voice</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Representing Grade 12A students. Working to create a positive class environment and facilitating communication between students and faculty.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="class-section" id="class-11b">
+                <h3 class="class-title">Grade 11B</h3>
+                <div class="class-grid">
+                    <div class="card-container" id="card-emuujin" onclick="toggleCard('emuujin')" data-name="Emuujin" data-role="Representative">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">E</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Emuujin</div>
+                                    <div class="member-role">Representative</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Emuujin</div>
+                                <div class="back-role">Representative - 11B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Class Leadership</span>
+                                        <span class="back-tag">Student Voice</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Representing Grade 11B students. Working to create a positive class environment and facilitating communication between students and faculty.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-mandah" onclick="toggleCard('mandah')" data-name="Mandah" data-role="Member">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">M</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Mandah</div>
+                                    <div class="member-role">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Mandah</div>
+                                <div class="back-role">Member - 11B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Support</span>
+                                        <span class="back-tag">Student Engagement</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the class representative and helping organize activities. Dedicated to making Grade 11B vibrant and inclusive.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-naranbileg" onclick="toggleCard('naranbileg')" data-name="Naranbileg" data-role="Member">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">N</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Naranbileg</div>
+                                    <div class="member-role">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Naranbileg</div>
+                                <div class="back-role">Member - 11B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Support</span>
+                                        <span class="back-tag">Student Engagement</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the class representative and helping organize activities. Dedicated to making Grade 11B vibrant and inclusive.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-tselmuunbayr" onclick="toggleCard('tselmuunbayr')" data-name="Tselmuunbayr" data-role="Member">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">T</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Tselmuunbayr</div>
+                                    <div class="member-role">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Tselmuunbayr</div>
+                                <div class="back-role">Member - 11B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Support</span>
+                                        <span class="back-tag">Student Engagement</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the class representative and helping organize activities. Dedicated to making Grade 11B vibrant and inclusive.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-irmuun" onclick="toggleCard('irmuun')" data-name="Irmuun" data-role="Member">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">I</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Irmuun</div>
+                                    <div class="member-role">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Irmuun</div>
+                                <div class="back-role">Member - 11B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Support</span>
+                                        <span class="back-tag">Student Engagement</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the class representative and helping organize activities. Dedicated to making Grade 11B vibrant and inclusive.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="class-section" id="class-11a">
+                <h3 class="class-title">Grade 11A</h3>
+                <div class="class-grid">
+                    <div class="card-container" id="card-misheel-11a" onclick="toggleCard('misheel-11a')" data-name="Misheel" data-role="Vice President">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">
+                                        <img src="misheel.png" alt="Misheel">
+                                    </div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Misheel</div>
+                                    <div class="member-role">Vice President</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Misheel</div>
+                                <div class="back-role">Vice President - 11A</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Operations</span>
+                                        <span class="back-tag">Event Coordination</span>
+                                        <span class="back-tag">Team Support</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the president and managing day-to-day operations. Focused on organizing events and ensuring smooth communication between council members and students.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-ishmandal" onclick="toggleCard('ishmandal')" data-name="Ishmandal" data-role="Member">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">I</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Ishmandal</div>
+                                    <div class="member-role">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Ishmandal</div>
+                                <div class="back-role">Member - 11A</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Support</span>
+                                        <span class="back-tag">Student Engagement</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the class representative and helping organize activities. Dedicated to making Grade 11A vibrant and inclusive.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="class-section" id="class-10b">
+                <h3 class="class-title">Grade 10B</h3>
+                <div class="class-grid">
+                    <div class="card-container" id="card-tselmuun" onclick="toggleCard('tselmuun')" data-name="Tselmuun" data-role="Representative">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">T</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Tselmuun</div>
+                                    <div class="member-role">Representative</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Tselmuun</div>
+                                <div class="back-role">Representative - 10B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Class Leadership</span>
+                                        <span class="back-tag">Student Voice</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Representing Grade 10B students. Working to create a positive class environment and facilitating communication between students and faculty.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-container" id="card-gombodorj" onclick="toggleCard('gombodorj')" data-name="Gombodorj" data-role="Member">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">G</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Gombodorj</div>
+                                    <div class="member-role">Member</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Gombodorj</div>
+                                <div class="back-role">Member - 10B</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Team Support</span>
+                                        <span class="back-tag">Student Engagement</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Supporting the class representative and helping organize activities. Dedicated to making Grade 10B vibrant and inclusive.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="class-section" id="class-10a">
+                <h3 class="class-title">Grade 10A</h3>
+                <div class="class-grid">
+                    <div class="card-container" id="card-enguun" onclick="toggleCard('enguun')" data-name="Enguun" data-role="Representative">
+                        <div class="card-front">
+                            <div class="member-card">
+                                <div class="card-indicator">👁️</div>
+                                <div class="member-photo">
+                                    <div class="photo-placeholder">E</div>
+                                </div>
+                                <div class="member-info">
+                                    <div class="member-name">Enguun</div>
+                                    <div class="member-role">Representative</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <div class="back-content">
+                                <div class="back-name">Enguun</div>
+                                <div class="back-role">Representative - 10A</div>
+                                <div class="back-expertise">
+                                    <div class="back-expertise-title">Responsibilities:</div>
+                                    <div class="back-tags">
+                                        <span class="back-tag">Class Leadership</span>
+                                        <span class="back-tag">Student Voice</span>
+                                    </div>
+                                </div>
+                                <div class="back-bio">
+                                    Representing Grade 10A students. Working to create a positive class environment and facilitating communication between students and faculty.
+                                </div>
+                                <div class="back-links">
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">✉</a>
+                                    <a href="#" class="back-social-link" onclick="event.stopPropagation()">📷</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <p class="copyright">&copy; 2026 NN Student Council | To students, by students</p>
+                <p class="school-info">Nomt Naran School | Established 2025</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function toggleCard(cardId) {
+            const card = document.getElementById('card-' + cardId);
+            
+            document.querySelectorAll('.card-container').forEach(c => {
+                if (c.id !== 'card-' + cardId) {
+                    c.classList.remove('active');
+                }
+            });
+            
+            card.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.card-container')) {
+                document.querySelectorAll('.card-container').forEach(c => {
+                    c.classList.remove('active');
+                });
+            }
+        });
+
+        function searchMembers() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const allCards = document.querySelectorAll('.card-container');
+            
+            allCards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const role = card.getAttribute('data-role').toLowerCase();
+                
+                if (name.includes(searchTerm) || role.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+            sidebar.classList.toggle('mobile-open');
+            overlay.classList.toggle('active');
+            
+            if (sidebar.classList.contains('mobile-open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        if (window.innerWidth <= 768) {
+                            toggleMobileMenu();
+                        }
+                    }
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card-container').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

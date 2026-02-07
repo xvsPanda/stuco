@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NN Student Council - Nomt Naran School</title>
+    <meta name="description" content="Meet the NN Student Council leadership team and class representatives at Nomt Naran School">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --primary-dark: #e55a2b;
+            --secondary: #f7931e;
+            --dark: #1a1a1a;
+            --gray-900: #111827;
+            --gray-800: #1f2937;
+            --gray-700: #374151;
+            --gray-600: #4b5563;
+            --gray-500: #6b7280;
+            --gray-400: #9ca3af;
+            --gray-300: #d1d5db;
+            --gray-200: #e5e7eb;
+            --gray-100: #f3f4f6;
+            --gray-50: #f9fafb;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--gray-50);
+            color: var(--dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            overflow-y: auto;
+            z-index: 100;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 40px 30px 30px;
+            border-bottom: 1px solid var(--gray-200);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            font-weight: 900;
+            font-family: 'Fraunces', serif;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo:hover {
+            transform: scale(1.05) rotate(-5deg);
+        }
+
+        .sidebar-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+        }
+
+        .sidebar-nav {
+            padding: 30px 20px;
+        }
+
+        .nav-section {
+            margin-bottom: 35px;
+        }
+
+        .nav-section-title {
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            padding: 0 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: var(--gray-700);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            opacity: 0.1;
+            border-radius: 12px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.05);
+            transform: translateX(5px);
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(255, 107, 53, 0.1);
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 300px;
+            min-height: 100vh;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(30px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: -0.04em;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: slideInUp 0.8s ease;
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            opacity: 0.95;
+            font-weight: 500;
+            animation: slideInUp 0.8s ease 0.2s both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 60px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 60px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 15px;
+            letter-spacing: -0.03em;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .section-description {
+            color: var(--gray-600);
+            font-size: 1.2rem;
+            margin-top: 25px;
+        }
+
+        /* Search Bar with Live Results */
+        .search-wrapper {
+            margin-bottom: 60px;
+            position: relative;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 1.3rem;
+            pointer-events: none;
+            transition: color 0.3s ease;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 20px 24px 20px 60px;
+            font-size: 1.05rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: var(--white);
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        .search-box:focus + .search-icon {
+            color: var(--primary);
+        }
+
+        .search-results-count {
+            margin-top: 12px;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-left: 5px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-500);
+            font-size: 1.1rem;
+            display: none;
+        }
+
+        .no-results.visible {
+            display: block;
+        }
+
+        /* Filter Buttons */
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--gray-200);
+            background: var(--white);
+            color: var(--gray-700);
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        /* Member Card */
+        .member-card {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .member-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 10;
+            box-shadow: var(--shadow-lg);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .card-photo {
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--gray-50) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-300);
+            font-size: 6rem;
+            font-weight: 900;
+            font-family: 'Fraunces', serif;
+            background: var(--white);
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .member-card:hover .photo-placeholder img {
+            transform: scale(1.1);
+        }
+
+        .card-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .card-role {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .card-class {
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 32px;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--white);
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--primary);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 60px 50px;
+            color: white;
+            border-radius: 32px 32px 0 0;
+            text-align: center;
+        }
+
+        .modal-photo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Fraunces', serif;
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .modal-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-name {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .modal-role {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 50px;
+        }
+
+        .modal-section {
+            margin-bottom: 35px;
+        }
+
+        .modal-section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .modal-tag {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(247, 147, 30, 0.1));
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .modal-bio {
+            color: var(--gray-700);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-social-link {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-xl);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) scale(1.1);
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            width: 52px;
+            height: 52px;
+            background: var(--white);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            z-index: 101;
+            box-shadow: var(--shadow-lg);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translateY(8px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translateY(-8px);
+        }
+
+        /* Mobile Overlay */
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 99;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            animation: fadeInUp 0.6s ease 0.5s both;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--gray-600);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 40px;
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: var(--gray-600);
+            margin-bottom: 10px;
+        }
+
+        .footer-copyright {
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 260px;
+            }
+            .main-content {
+                margin-left: 260px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+                box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .mobile-overlay.active {
+                display: block;
+            }
+
+            .hero {
+                padding: 60px 30px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 50px 30px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .modal-content {
+                margin: 20px;
+            }
+
+            .modal-header {
+                padding: 40px 30px;
+            }
+
+            .modal-body {
+                padding: 30px;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">NN</div>
+            <h2 class="sidebar-title">NN Student Council</h2>
+            <p class="sidebar-subtitle">Nomt Naran School</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3 class="nav-section-title">Navigation</h3>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active" data-section="home">🏠 Home</a>
+                    <a href="#leadership" class="nav-link" data-section="leadership">👑 Leadership</a>
+                    <a href="#members" class="nav-link" data-section="members">👥 Members</a>
+                    <a href="#classes" class="nav-link" data-section="classes">🎓 Classes</a>
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-section-title">Quick Links</h3>
+                <div class="nav-links">
+                    <a href="https://www.naran.edu.mn/" target="_blank" class="nav-link">🌐 School Website</a>
+                    <a href="mailto:council@naran.edu.mn" class="nav-link">✉️ Contact Us</a>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1>NN Student Council</h1>
+                <p>For students, by students</p>
+            </div>
+        </section>
+
+        <!-- Leadership Section -->
+        <section class="container" id="leadership">
+            <div class="section-header">
+                <h2 class="section-title">Leadership Team</h2>
+                <p class="section-description">Meet the dedicated leaders guiding our student council</p>
+            </div>
+
+            <!-- Search -->
+            <div class="search-wrapper">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        class="search-box" 
+                        id="searchBox" 
+                        placeholder="Search members by name, role, or class..."
+                        autocomplete="off">
+                </div>
+                <div class="search-results-count" id="resultsCount"></div>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Members</button>
+                <button class="filter-btn" data-filter="leadership">Leadership</button>
+                <button class="filter-btn" data-filter="representative">Class Representatives</button>
+                <button class="filter-btn" data-filter="12">Grade 12</button>
+                <button class="filter-btn" data-filter="11">Grade 11</button>
+                <button class="filter-btn" data-filter="10">Grade 10</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalMembers">9</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Leadership Positions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Class Representatives</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Student Engagement</div>
+                </div>
+            </div>
+
+            <!-- Members Grid -->
+            <div class="cards-grid" id="membersGrid"></div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults">
+                <p>No members found matching your search.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="footer-copyright">&copy; 2026 NN Student Council</p>
+            <p>Nomt Naran School | For students, by students</p>
+        </footer>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-header">
+                <div class="modal-photo" id="modalPhoto"></div>
+                <h3 class="modal-name" id="modalName"></h3>
+                <p class="modal-role" id="modalRole"></p>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4 class="modal-section-title">Responsibilities</h4>
+                    <div class="modal-tags" id="modalTags"></div>
+                </div>
+                <div class="modal-section">
+                    <h4 class="modal-section-title">About</h4>
+                    <p class="modal-bio" id="modalBio"></p>
+                </div>
+                <div class="modal-section">
+                    <h4 class="modal-section-title">Connect</h4>
+                    <div class="modal-links" id="modalLinks"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script>
+        // Member Data
+        const members = [
+            {
+                id: 1,
+                name: "Munkhenerel",
+                role: "President",
+                class: "12B",
+                category: "leadership",
+                photo: "test-removebg-preview.png",
+                badge: "President",
+                responsibilities: ["Leadership", "Strategic Planning", "Student Advocacy", "Council Management"],
+                bio: "Leading the NN Student Council with dedication and vision. Committed to representing student voices, improving campus life, and fostering a collaborative environment for all students at Nomt Naran School.",
+                email: "munkhenerel@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 2,
+                name: "Misheel",
+                role: "Vice President",
+                class: "11A",
+                category: "leadership",
+                photo: null,
+                badge: "VP",
+                responsibilities: ["Operations", "Event Coordination", "Team Support"],
+                bio: "Supporting the president and managing day-to-day operations of the student council. Focused on organizing events and ensuring smooth communication between council members and the student body.",
+                email: "misheel@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 3,
+                name: "Bilguun",
+                role: "Secretary",
+                class: "12B",
+                category: "leadership",
+                photo: null,
+                badge: "Secretary",
+                responsibilities: ["Documentation", "Communications", "Record Keeping"],
+                bio: "Managing all official documentation and communications for the student council. Ensuring transparency and keeping students informed about council activities and decisions.",
+                email: "bilguun@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 4,
+                name: "Tselmuun",
+                role: "Class Representative",
+                class: "10B",
+                category: "representative",
+                photo: null,
+                badge: "10B Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 10B students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "tselmuun@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 5,
+                name: "Emuujin",
+                role: "Class Representative",
+                class: "11B",
+                category: "representative",
+                photo: null,
+                badge: "11B Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 11B students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "emuujin@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 6,
+                name: "Goomaral",
+                role: "Class Representative",
+                class: "12A",
+                category: "representative",
+                photo: null,
+                badge: "12A Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 12A students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "ankhbayar@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 7,
+                name: "Enguun",
+                role: "Class Representative",
+                class: "10A",
+                category: "representative",
+                badge: "10A Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 10A students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "oyuntuya@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+                        {
+                id: 8,
+                name: "Chinhuslen",
+                role: "Class Representative",
+                class: "10A",
+                category: "representative",
+                photo: null,
+                badge: "10A Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 10A students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "oyuntuya@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 9,
+                name: "",
+                role: "Class Representative",
+                class: "11A",
+                category: "representative",
+                photo: null,
+                badge: "11A Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 11A students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "baterdene@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            },
+            {
+                id: 10,
+                name: "",
+                role: "Class Representative",
+                class: "12B",
+                category: "representative",
+                photo: null,
+                badge: "12B Rep",
+                responsibilities: ["Class Leadership", "Student Voice", "Event Coordination"],
+                bio: "Representing the interests and concerns of Grade 12B students. Working to create a positive class environment and facilitating communication between students and faculty.",
+                email: "narantsetseg@student.naran.edu.mn",
+                linkedin: "https://www.linkedin.com",
+                instagram: "https://www.instagram.com"
+            }
+        ];
+
+        // State
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMembers();
+            initializeEventListeners();
+            
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 800);
+        });
+
+        // Render Members
+        function renderMembers() {
+            const grid = document.getElementById('membersGrid');
+            const filteredMembers = getFilteredMembers();
+            
+            grid.innerHTML = '';
+            
+            if (filteredMembers.length === 0) {
+                document.getElementById('noResults').classList.add('visible');
+            } else {
+                document.getElementById('noResults').classList.remove('visible');
+            }
+
+            filteredMembers.forEach((member, index) => {
+                const card = document.createElement('div');
+                card.className = 'member-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.onclick = () => openModal(member);
+                
+                const photoContent = member.photo 
+                    ? `<img src="${member.photo}" alt="${member.name}">`
+                    : member.name.charAt(0);
+                
+                card.innerHTML = `
+                    <div class="card-badge">${member.badge}</div>
+                    <div class="card-photo">
+                        <div class="photo-placeholder">${photoContent}</div>
+                    </div>
+                    <div class="card-info">
+                        <h3 class="card-name">${member.name}</h3>
+                        <p class="card-role">${member.role}</p>
+                        <p class="card-class">Class ${member.class}</p>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+
+            updateResultsCount(filteredMembers.length);
+        }
+
+        // Filter Members
+        function getFilteredMembers() {
+            return members.filter(member => {
+                const matchesFilter = currentFilter === 'all' || 
+                                     member.category === currentFilter ||
+                                     member.class.startsWith(currentFilter);
+                
+                const matchesSearch = currentSearch === '' ||
+                                     member.name.toLowerCase().includes(currentSearch) ||
+                                     member.role.toLowerCase().includes(currentSearch) ||
+                                     member.class.toLowerCase().includes(currentSearch);
+                
+                return matchesFilter && matchesSearch;
+            });
+        }
+
+        // Update Results Count
+        function updateResultsCount(count) {
+            const resultsCount = document.getElementById('resultsCount');
+            if (currentSearch) {
+                resultsCount.textContent = `Found ${count} member${count !== 1 ? 's' : ''}`;
+            } else {
+                resultsCount.textContent = `Showing ${count} member${count !== 1 ? 's' : ''}`;
+            }
+        }
+
+        // Open Modal
+        function openModal(member) {
+            const modal = document.getElementById('modal');
+            
+            // Set photo
+            const modalPhoto = document.getElementById('modalPhoto');
+            modalPhoto.innerHTML = member.photo 
+                ? `<img src="${member.photo}" alt="${member.name}">`
+                : member.name.charAt(0);
+            
+            // Set basic info
+            document.getElementById('modalName').textContent = member.name;
+            document.getElementById('modalRole').textContent = `${member.role} - Class ${member.class}`;
+            
+            // Set responsibilities
+            const tagsContainer = document.getElementById('modalTags');
+            tagsContainer.innerHTML = member.responsibilities
+                .map(resp => `<span class="modal-tag">${resp}</span>`)
+                .join('');
+            
+            // Set bio
+            document.getElementById('modalBio').textContent = member.bio;
+            
+            // Set social links
+            const linksContainer = document.getElementById('modalLinks');
+            linksContainer.innerHTML = `
+                <a href="mailto:${member.email}" class="modal-social-link" title="Email">✉️</a>
+                <a href="${member.linkedin}" target="_blank" class="modal-social-link" title="LinkedIn">in</a>
+                <a href="${member.instagram}" target="_blank" class="modal-social-link" title="Instagram">📷</a>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Modal
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize Event Listeners
+        function initializeEventListeners() {
+            // Search
+            const searchBox = document.getElementById('searchBox');
+            searchBox.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase();
+                renderMembers();
+            });
+
+            // Filter buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    renderMembers();
+                });
+            });
+
+            // Mobile toggle
+            const mobileToggle = document.getElementById('mobileToggle');
+            const sidebar = document.getElementById('sidebar');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            
+            mobileToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+                mobileOverlay.classList.toggle('active');
+                mobileToggle.classList.toggle('active');
+            });
+
+            mobileOverlay.addEventListener('click', () => {
+                sidebar.classList.remove('mobile-open');
+                mobileOverlay.classList.remove('active');
+                mobileToggle.classList.remove('active');
+            });
+
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link[data-section]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = link.dataset.section;
+                    
+                    // Update active state
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Scroll to section
+                    const target = document.getElementById(section);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                    
+                    // Close mobile menu
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('mobile-open');
+                        mobileOverlay.classList.remove('active');
+                        mobileToggle.classList.remove('active');
+                    }
+                });
+            });
+
+            // Back to top
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Modal close on click outside
+            const modal = document.getElementById('modal');
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+                if (e.key === '/' && e.ctrlKey) {
+                    e.preventDefault();
+                    searchBox.focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
